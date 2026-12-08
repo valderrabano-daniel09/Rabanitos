@@ -19,16 +19,12 @@ public class recursosHumanos {
         int almacenActivos = 0;
         int administracionActivos = 0;
         double totalNomina = 0;
-        double sumaHoras = 0;
-        double sueldo = 0;
-        double horasActuales = 0;
 
         String[] numeros = new String[maxEmpleados];
         String[] nombres = new String[maxEmpleados];
         String[] puestos = new String[maxEmpleados];
         String[] departamentos = new String[maxEmpleados];
         String[] dias = {"Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"};
-
 
         double[] sueldosHora = new double[maxEmpleados];
         boolean[] activos = new boolean[maxEmpleados];
@@ -46,7 +42,6 @@ public class recursosHumanos {
             } else {
                 System.err.println("USUARIO O CONTRASEÑA INCORRECTOS. ");
                 System.err.println("INTENTOS RESTANTES: " + (maxIntentos - intentoLog));
-
                 intentoLog++;
             }
         }
@@ -76,7 +71,6 @@ public class recursosHumanos {
                         if (totalEmpleados >= maxEmpleados) {
                             System.err.println("ERROR: YA NO HAY ESPACIO PARA MÁS EMPLEADOS...");
                         } else {
-
                             String numero = "";
                             boolean valido = false;
                             while (!valido) {
@@ -146,7 +140,7 @@ public class recursosHumanos {
                                 }
                             }
 
-
+                            double sueldo = 0; // Corregido: reiniciado por cada alta
                             while (sueldo <= 0) {
                                 System.out.print("\nSUELDO POR HORA: ");
                                 try {
@@ -214,7 +208,7 @@ public class recursosHumanos {
                     }
 
                     case "4": {
-                        System.out.print("\nNÚMERO DE EMPLEADOS A MODIFICAR: ");
+                        System.out.print("\nNÚMERO DE EMPLEADO A MODIFICAR: ");
                         String buscado = teclado.nextLine().trim();
                         int posicionEmpleado = -1;
                         for (int i = 0; i < totalEmpleados; i++) {
@@ -266,6 +260,7 @@ public class recursosHumanos {
                                 }
                             }
 
+                            double sueldo = 0; // Corregido: reiniciado por cada modificación
                             while (sueldo <= 0) {
                                 System.out.print("SUELDO ACTUALIZADO POR HORA: ");
                                 try {
@@ -283,7 +278,7 @@ public class recursosHumanos {
                             departamentos[posicionEmpleado] = departamento;
                             sueldosHora[posicionEmpleado] = sueldo;
 
-
+                            double horasActuales = 0; // Corregido: reiniciado para el recálculo
                             for (int d = 0; d < 6; d++) {
                                 horasActuales += horas[posicionEmpleado][d];
                             }
@@ -293,6 +288,7 @@ public class recursosHumanos {
                         }
                         break;
                     }
+
                     case "5": {
                         System.out.print("\nNÚMERO DE EMPLEADO A DAR DE BAJA: ");
                         String buscado = teclado.nextLine().trim();
@@ -336,6 +332,7 @@ public class recursosHumanos {
                             System.err.println("ERROR: NO SE ENCONTRÓ EL EMPLEADO...");
                         } else {
                             System.out.println("\nCAPTURA DE HORAS DE: " + nombres[posicionEmpleado]);
+                            double sumaHoras = 0; // Corregido: reiniciado por cada captura
 
                             for (int d = 0; d < 6; d++) {
                                 double h = -1;
@@ -403,11 +400,10 @@ public class recursosHumanos {
                     }
 
                     case "8": {
-
                         for (int i = 0; i < totalEmpleados; i++) {
-                            totalNomina = totalNomina + pagos[i];
                             if (activos[i]) {
                                 totalActivos++;
+                                totalNomina = totalNomina + pagos[i]; // Corregido: solo suma activos
                                 if (departamentos[i].equals("PRODUCCIÓN")) {
                                     produccionActivos++;
                                 } else if (departamentos[i].equals("ALMACÉN")) {
